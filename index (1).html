@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Užsakymo forma – HAPPY PAWS GARDEN</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+}
+h1, h2 {
+  text-align: center;
+}
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 24px;
+  color: #bfa14a;
+  margin-top: 5px;
+}
+form {
+  max-width: 900px;
+  margin: 0 auto;
+  border: 2px solid #bfa14a;
+  padding: 30px;
+  border-radius: 15px;
+  background-color: #ffffff;
+}
+fieldset {
+  border: none;
+  margin-bottom: 20px;
+}
+legend {
+  color: #bfa14a;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+label {
+  display: block;
+  margin-top: 8px;
+}
+input[type="text"], input[type="number"], input[type="email"], input[type="date"], textarea, select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bfa14a;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+input[type="checkbox"], input[type="radio"] {
+  margin-right: 8px;
+}
+button {
+  background-color: #bfa14a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background-color: #a28b3b;
+}
+#total, #discountInfo {
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 18px;
+}
+.abonementas-info {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div style="text-align:center; margin-bottom:30px;">
+  <h1>🐾 HAPPY PAWS GARDEN 🐾</h1>
+  <h2>Užsakymo forma</h2>
+</div>
+
+<form id="orderForm" name="orderForm" method="POST" data-netlify="true">
+  <input type="hidden" name="form-name" value="orderForm">
+
+  <fieldset>
+    <legend>1. Gyvūno informacija</legend>
+    <label>Vardas: <input type="text" name="vardas"></label>
+    <label>Gyvūno tipas (šuo/katė/kitas): <input type="text" name="tipas"></label>
+    <label>Veislė: <input type="text" name="veisle"></label>
+    <label>Svoris (kg): <input type="number" name="svoris" min="0.5" max="200"></label>
+    <label>Amžius: <input type="number" name="amzius" min="0" max="30"></label>
+    <label>Maitinimo ypatumai / alergijos: <textarea name="alergijos"></textarea></label>
+    <label>Veiklumo lygis:
+      <select name="veiklumas">
+        <option value="aktyvus">Aktyvus</option>
+        <option value="vidutinis">Vidutinis</option>
+        <option value="ramus">Ramus</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Apgyvendinimas</legend>
+    <label><input type="checkbox" name="apgyvendinimas" value="bendras"> Bendras kambarys (2–3 gyvūnai) – Iki 10 kg: 60 €, 11–20 kg: 75 €, Virš 20 kg: 95 €</label>
+    <label><input type="checkbox" name="apgyvendinimas" value="asmeninis"> Asmeninis kambarys – Iki 10 kg: 80 €, 11–20 kg: 100 €, Virš 20 kg: 130 €</label>
+    <label><input type="checkbox" name="guolis" value="10"> Pagerintas guolis (+10 €)</label>
+    <label>
+      <input type="checkbox" name="abonementas" value="1"> Abonementas – 30 % nuolaida higienos/maisto paslaugoms, 20 % likusioms paslaugoms (kaina: 30 €)
+    </label>
+    <div class="abonementas-info">Pažymėjus abonementą, nuolaidos automatiškai pritaikomos</div>
+    <label>Nakvynių skaičius: <input type="number" name="nakvynes" min="1" max="30" value="1"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. SPA ir higienos paslaugos</legend>
+    <label><input type="checkbox" name="spa" value="30"> Klasikinis maudymas – 30 €</label>
+    <label><input type="checkbox" name="spa" value="50"> Prabangus SPA ritualas – 50 €</label>
+    <label><input type="checkbox" name="spa" value="35"> Kailio formavimas / šukavimas – 35 €</label>
+    <label><input type="checkbox" name="spa" value="40"> Masažas ir relaksacija – 40 €</label>
+    <label><input type="checkbox" name="spa" value="25"> Nagų priežiūra – 25 €</label>
+    <label><input type="checkbox" name="spa" value="35"> Odos ir kailio kaukės – 35 €</label>
+    <label><input type="checkbox" name="spa" value="60"> Aromaterapija – 60 €</label>
+    <label><input type="checkbox" name="spa" value="45"> Spec. odos priežiūros procedūra – 45 €</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Aktyvios veiklos ir pramogos</legend>
+    <label><input type="checkbox" name="veikla" value="20"> Vedžiojimas parke – 20 €</label>
+    <label><input type="checkbox" name="veikla" value="25"> Asmeninis žaidimų laikas – 25 €</label>
+    <label><input type="checkbox" name="veikla" value="40"> Baseinas ir vandens terapija – 40 €</label>
+    <label><input type="checkbox" name="veikla" value="45"> Treniruotė su treneriu – 45 €</label>
+    <label><input type="checkbox" name="veikla" value="55"> Fotosesija po SPA – 55 €</label>
+    <label><input type="checkbox" name="veikla" value="30"> Agility treniruotė – 30 €</label>
+    <label><input type="checkbox" name="veikla" value="25"> Žaidimų aikštelė – 25 €</label>
+    <label><input type="checkbox" name="veikla" value="20"> Miego terapija – 20 €</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Transportavimas</legend>
+    <label><input type="radio" name="transportas" value="25"> Pasiėmimas iš namų (mieste) – 25 €</label>
+    <label><input type="radio" name="transportas" value="25"> Grąžinimas namo (mieste) – 25 €</label>
+    <label><input type="radio" name="transportas" value="0" checked> Transporto paslauga nereikalinga</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. Papildomos paslaugos</legend>
+    <label><input type="checkbox" name="papildomos" value="70"> Asmeninis prižiūrėtojas – 70 €/para</label>
+    <label><input type="checkbox" name="papildomos" value="25"> Individualus meniu – 25 €</label>
+    <label><input type="checkbox" name="papildomos" value="45"> Antistresinė programa – 45 €</label>
+    <label><input type="checkbox" name="papildomos" value="55"> Sveikatingumo programa – 55 €</label>
+    <label><input type="checkbox" name="papildomos" value="40"> Individualūs treniruočių užsiėmimai – 40 €</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Kliento informacija</legend>
+    <label>Vardas, pavardė: <input type="text" name="klientas"></label>
+    <label>Telefonas: <input type="text" name="telefonas"></label>
+    <label>El. paštas: <input type="email" name="elpastas"></label>
+    <label>Atvykimo data: <input type="date" name="atvykimas"></label>
+    <label>Išvykimo data: <input type="date" name="isvykimas"></label>
+    <label>Papildomi pageidavimai: <textarea name="pageidavimai"></textarea></label>
+  </fieldset>
+
+  <div style="text-align:center;">
+    <button type="submit">Siųsti užsakymą</button>
+    <div id="discountInfo"></div>
+    <div id="total">Bendra suma: 0 €</div>
+  </div>
+
+</form>
+
+<script>
+const form = document.getElementById('orderForm');
+const totalDiv = document.getElementById('total');
+const discountInfo = document.getElementById('discountInfo');
+
+function calculateTotal() {
+  let total = 0;
+  const svoris = parseFloat(form.elements['svoris'].value) || 0;
+  const nakvynes = parseInt(form.elements['nakvynes'].value) || 1;
+  const abonementas = form.elements['abonementas'] && form.elements['abonementas'].checked;
+
+  // Apgyvendinimas
+  const apgyv = form.elements['apgyvendinimas'];
+  if(apgyv){
+    if(apgyv.length){
+      for(let a of apgyv){
+        if(a.checked){
+          if(a.value==='bendras'){ total += svoris<=10?60:svoris<=20?75:95; }
+          else if(a.value==='asmeninis'){ total += svoris<=10?80:svoris<=20?100:130; }
+        }
+      }
+    } else if(apgyv.checked){
+      total += svoris<=10?60:svoris<=20?75:95;
+    }
+  }
+
+  // Guolis
+  if(form.elements['guolis'] && form.elements['guolis'].checked) total += 10;
+
+  // SPA
+  const spa = form.elements['spa'];
+  if(spa){
+    if(spa.length){ for(let s of spa) if(s.checked) total += parseFloat(s.value); }
+    else if(spa.checked) total += parseFloat(spa.value);
+  }
+
+  // Veiklos
+  const veikla = form.elements['veikla'];
+  if(veikla){
+    if(veikla.length){ for(let v of veikla) if(v.checked) total += parseFloat(v.value); }
+    else if(veikla.checked) total += parseFloat(veikla.value);
+  }
+
+  // Transportas
+  const transportas = form.elements['transportas'];
+  if(transportas){
+    if(transportas.length){ for(let t of transportas) if(t.checked) total += parseFloat(t.value); }
+    else if(transportas.checked) total += parseFloat(transportas.value);
+  }
+
+  // Papildomos paslaugos
+  const papildomos = form.elements['papildomos'];
+  if(papildomos){
+    if(papildomos.length){ for(let p of papildomos) if(p.checked) total += parseFloat(p.value); }
+    else if(papildomos.checked) total += parseFloat(papildomos.value);
+  }
+
+  // Abonemento nuolaidos
+  if(abonementas){
+    discountInfo.textContent = "Abonementas taikomas: dalinė nuolaida įskaičiuota";
+  } else {
+    discountInfo.textContent = "";
+  }
+
+  totalDiv.textContent = "Bendra suma: " + total + " €";
+}
+
+// Prikabinkime calculateTotal prie visų inputų ir select
+form.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('change', calculateTotal);
+});
+
+// Paskaičiuoti pradiniu formos užpildymu
+calculateTotal();
+</script>
+
+</body>
+</html>
